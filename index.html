@@ -374,13 +374,36 @@ function startAdmin() {
       <div class="sheet-box">
         <h2 id="editor-title">${esc(heading)}</h2>
         <label>라운드 이름<input id="rt" value="${esc(title)}" placeholder="예: 1라운드 1조"></label>
-        ${list.map((c, i) => `<label>후보 ${i + 1}<input class="rc" value="${esc(c)}" placeholder="${i === 0 ? "예: 황금박쥐" : "예: 핑크토끼"}"></label>`).join("")}
+        <div id="rcands"></div>
+        <button type="button" class="btn" id="radd">+ 후보 추가</button>
         <p id="rerr" class="err" aria-live="polite"></p>
         <div class="sheet-actions">
           <button class="btn primary" id="rsave">저장</button>
           <button class="btn" id="rcancel">취소</button>
         </div>
       </div>`;
+    // 후보 칸: 기본 2칸, "+ 후보 추가"로 늘리고 "빼기"로 줄임 (최소 2명, 최대 10명)
+    const MAX_CANDS = 10;
+    function drawCands(values) {
+      $("#rcands").innerHTML = values.map((c, i) => `
+        <div class="cand-row" style="display:flex;gap:8px;align-items:flex-end">
+          <label style="flex:1">후보 ${i + 1}<input class="rc" value="${esc(c)}" placeholder="${i === 0 ? "예: 황금박쥐" : i === 1 ? "예: 핑크토끼" : "후보 이름"}"></label>
+          ${values.length > 2 ? `<button type="button" class="btn small rdel" data-i="${i}" style="width:auto;flex:none">빼기</button>` : ""}
+        </div>`).join("");
+      $("#radd").disabled = values.length >= MAX_CANDS;
+      $("#radd").textContent = values.length >= MAX_CANDS ? `후보는 최대 ${MAX_CANDS}명` : "+ 후보 추가";
+      document.querySelectorAll(".rdel").forEach(b => b.onclick = () => {
+        const v = [...document.querySelectorAll(".rc")].map(x => x.value);
+        v.splice(Number(b.dataset.i), 1); drawCands(v);
+      });
+    }
+    drawCands(list);
+    $("#radd").onclick = () => {
+      const v = [...document.querySelectorAll(".rc")].map(x => x.value);
+      if (v.length >= MAX_CANDS) return;
+      v.push(""); drawCands(v);
+      const inputs = document.querySelectorAll(".rc"); inputs[inputs.length - 1].focus();
+    };
     sheet.showModal();
     $("#rcancel").onclick = () => sheet.close();
     $("#rsave").onclick = async () => {
