@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>복면가왕 투표</title>
+<title>원주고등학교 복면가왕</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%23111%27 d=%27M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z%27/%3E%3Cpath fill=%27%23E4002B%27 fill-rule=%27evenodd%27 d=%27M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z%27/%3E%3C/svg%3E">
 <meta name="theme-color" content="#100A0C">
 <script>
@@ -23,9 +23,8 @@ window.SUPABASE_KEY = "sb_publishable_I1Gugf8SJaTKhMIZJw_77A_KvFPA9fO";
           <path fill-rule="evenodd" d="M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z"/>
         </svg>
       </span>
-      복면가왕 투표
+      원주고등학교 복면가왕
     </h1>
-    <span class="top-context" id="topContext">학교 축제</span>
   </div>
 </header>
 <main class="layout">
@@ -232,9 +231,8 @@ poll();
 
 // ======================= 관리자 화면 =======================
 function startAdmin() {
-  document.title = "복면가왕 투표 · 관리자";
+  document.title = "원주고등학교 복면가왕 · 관리자";
   document.body.classList.add("admin");
-  $("#topContext").textContent = "관리자";
   let code = sessionStorage.getItem("mg_admin") || "";
   let data = null, tab = "rounds", stageId = null, timer = null;
   const app = $("#app"), sheet = $("#sheet");
