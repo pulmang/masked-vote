@@ -2,88 +2,39 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>복면가왕 투표</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%23111%27 d=%27M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z%27/%3E%3Cpath fill=%27%23E4002B%27 fill-rule=%27evenodd%27 d=%27M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z%27/%3E%3C/svg%3E">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#100A0C">
 <script>
 // ★★★ 이 두 줄만 내 Supabase 정보로 바꾸세요 ★★★
 window.SUPABASE_URL = "https://retmgqebbuhylbcqbrbq.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_I1Gugf8SJaTKhMIZJw_77A_KvFPA9fO";
 </script>
-<style>
-/* Swiss: 흰 바탕 · 산세리프 한 가족 · 스위스 레드 하나 · 1px 선 · 왼쪽 정렬 */
-:root{--ink:#111;--red:#E4002B;--line:#111;--soft:#F7F7F8;--sub:#5f5f66}
-*{box-sizing:border-box}
-body{margin:0;word-break:keep-all;font-family:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#FFFFFF;color:var(--ink);-webkit-tap-highlight-color:transparent}
-.top{position:sticky;top:0;z-index:5;padding:12px 16px;font-weight:700;font-size:17px;letter-spacing:-.01em;background:#FFFFFF;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.top .logo{display:inline-flex;width:30px;height:30px}
-.top .logo svg,.hero-icon svg{width:100%;height:100%}
-main{max-width:640px;margin:0 auto;padding:0 16px 32px}
-.card{border-top:1px solid var(--line);padding:20px 0 22px;margin:0}
-main>.card:first-child,.tabs+.card{border-top:0}
-h2{margin:0 0 8px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
-h3{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
-.muted{color:var(--sub);font-size:14px;line-height:1.55;margin:6px 0}
-.center{text-align:left}
-.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0;font-weight:600}
-.ok{color:var(--ink);font-size:14px;font-weight:600}
-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:14px 0 0}
-input,textarea,select{display:block;width:100%;margin-top:6px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-size:18px;font-family:inherit;outline:none}
-input:focus,textarea:focus{border-bottom:2px solid var(--red);padding-bottom:11px}
-textarea{min-height:110px;resize:vertical}
-.btn{display:block;width:100%;padding:15px 16px;margin-top:10px;border-radius:0;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:16px;font-weight:700;font-family:inherit;text-align:left}
-.btn:disabled{opacity:.4}
-.btn.primary{background:var(--red);border-color:var(--red);color:#FFFFFF}
-.btn.small{display:inline-block;width:auto;padding:8px 12px;font-size:14px;margin:6px 6px 0 0}
-.btn.green{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
-.btn.gray{background:#FFFFFF}
-.btn.danger{background:#FFFFFF;color:var(--red);border-color:var(--red)}
-.hero-icon{width:72px;height:72px;margin:4px 0 14px}
-.kicker{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}
-.choice{font-size:20px;margin:10px 0;border-left:4px solid var(--red);padding-left:12px}
-.cands{display:grid;margin-top:16px;border-top:1px solid var(--line)}
-.cand{display:flex;align-items:baseline;gap:16px;text-align:left;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:700;font-family:inherit;letter-spacing:-.02em}
-.cand .num{font-size:44px;line-height:1;color:var(--red);font-weight:700;letter-spacing:-.05em;min-width:58px;font-variant-numeric:tabular-nums}
-.cand:active{background:var(--red);color:#FFFFFF}
-.cand:active .num{color:#FFFFFF}
-.who{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:0;font-variant-numeric:tabular-nums}
-.sheet{position:fixed;inset:0;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.sheet.hidden{display:none}
-.sheet-box{background:#FFFFFF;width:100%;max-width:640px;border-top:4px solid var(--red);padding:22px 18px 28px;text-align:left;max-height:90vh;overflow:auto}
-.badge{display:inline-block;padding:2px 7px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:8px;border:1px solid var(--line);letter-spacing:0}
-.b-ready{color:var(--sub);border-color:#BDBDC2}
-.b-open{background:var(--red);border-color:var(--red);color:#FFFFFF}
-.b-closed{color:var(--ink)}
-.bar{position:relative;margin:0;padding:12px 0;border-bottom:1px solid #D6D6DA;overflow:hidden;display:flex;align-items:baseline;gap:12px;cursor:pointer}
-.bar:first-of-type{border-top:1px solid var(--line)}
-.bar .fill{position:absolute;left:0;bottom:0;height:3px;background:var(--red);z-index:0;transition:width .4s}
-.bar>*:not(.fill){position:relative;z-index:1}
-.bar .num{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:28px}
-.bar .nm{flex:1;font-weight:700}
-.bar .ct{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.bar.adv{box-shadow:inset 4px 0 0 var(--red);padding-left:12px}
-.star{font-size:12px;background:var(--red);color:#FFFFFF;padding:2px 6px;font-weight:700}
-.row{display:flex;gap:0;flex-wrap:wrap;align-items:center;margin-top:8px}
-.tabs{display:flex;gap:24px;margin:0 0 4px;border-bottom:1px solid var(--line)}
-.tabs button{padding:14px 0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--sub);font-weight:700;font-family:inherit;font-size:16px;margin-bottom:-1px}
-.tabs button.on{color:var(--ink);border-bottom-color:var(--red)}
-.hint{font-size:13px;color:var(--sub);margin-top:6px}
-.stage{position:fixed;inset:0;background:#FFFFFF;z-index:30;padding:6vh 6vw;overflow:auto}
-.stage h1{font-size:9vh;line-height:1;margin:0 0 4vh;text-align:left;letter-spacing:-.04em;border-bottom:1px solid var(--line);padding-bottom:2vh}
-.stage .bar{padding:2.4vh 0;font-size:min(5vh,6vw);cursor:default}
-.stage .bar .num{font-size:1.4em;min-width:2.2em}
-.stage .bar .fill{height:6px}
-.stage .bar.adv{padding-left:2vw;box-shadow:inset 8px 0 0 var(--red)}
-.stage .close{position:fixed;top:12px;right:12px}
-.stage .bar:first-of-type{border-top:0}
-.cands .cand:last-child{border-bottom:0}
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<header class="top"><span class="logo"></span><span id="topTitle">복면가왕 투표</span></header>
-<main id="app"><p class="muted center">불러오는 중…</p></main>
-<div id="sheet" class="sheet hidden"></div>
+<header class="top">
+  <div class="top-inner">
+    <h1 class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="currentColor">
+          <path d="M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z"/>
+          <path fill-rule="evenodd" d="M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z"/>
+        </svg>
+      </span>
+      복면가왕 투표
+    </h1>
+    <span class="top-context" id="topContext">학교 축제</span>
+  </div>
+</header>
+<main class="layout">
+  <div class="hero">
+    <img class="hero-logo" src="./assets/masked-singer-logo.png" width="445" height="265" alt="미스터리 음악쇼 복면가왕">
+  </div>
+  <div id="app"><section class="card state-card center"><p class="muted" role="status">불러오는 중…</p></section></div>
+</main>
+<dialog id="sheet" class="sheet"></dialog>
 <script>
 async function rpc(fn, params) {
   const key = window.SUPABASE_KEY;
@@ -108,10 +59,6 @@ function esc(s) {
 }
 function $(sel) { return document.querySelector(sel); }
 
-// 가면 + 왕관 아이콘 (직접 그린 SVG)
-const MASK_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#111" d="M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z"/><path fill="#E4002B" fill-rule="evenodd" d="M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z"/></svg>`;
-
-document.querySelector('.logo').innerHTML = MASK_SVG;
 // ======================= 학생 투표 화면 =======================
 function startStudent() {
 // ---- 기기 ID (이 폰을 구분하는 값) ----
@@ -139,23 +86,26 @@ function render() {
     key = "login" + needCode;
     if (key === lastKey) return;
     html = `
-      <section class="card">
+      <section class="card login-card">
         <h2>본인 확인</h2>
-        <p class="muted">학번과 이름을 입력하세요. 한 학번은 라운드마다 한 번만 투표할 수 있어요.</p>
-        <label>학번<input id="sid" inputmode="numeric" autocomplete="off" placeholder="예: 10101"></label>
-        <label>이름<input id="name" autocomplete="off" placeholder="예: 홍길동"></label>
-        ${needCode ? `<label>확인코드<input id="code" autocomplete="off" placeholder="받은 확인코드"></label>` : ""}
-        <p id="err" class="err"></p>
-        <button class="btn primary" id="loginBtn">입장하기</button>
+        <p class="muted">학번과 이름을 입력하고 투표에 참여하세요.</p>
+        <form class="login-form" id="loginForm">
+          <label>학번<input id="sid" inputmode="numeric" autocomplete="off" placeholder="예: 10101"></label>
+          <label>이름<input id="name" autocomplete="off" placeholder="예: 홍길동"></label>
+          ${needCode ? `<label>확인코드<input id="code" autocomplete="off" placeholder="받은 확인코드"></label>` : ""}
+          <p id="err" class="err" aria-live="polite"></p>
+          <button class="btn primary" id="loginBtn" type="submit">입장하기 <span class="entry-arrow" aria-hidden="true">→</span></button>
+        </form>
+        <p class="vote-rule"><span aria-hidden="true">◆</span> 라운드마다 한 번만 투표할 수 있어요.</p>
       </section>`;
   } else if (!state || !state.round) {
     key = "wait";
     if (key === lastKey) return;
     html = `
-      <section class="card center">
-        <div class="hero-icon">${MASK_SVG}</div>
-        <h2>다음 투표를 기다리는 중…</h2>
-        <p class="muted">투표가 시작되면 화면이 자동으로 바뀌어요.<br>이 화면을 켜두세요!</p>
+      <section class="card state-card center">
+        <p class="status">투표 대기</p>
+        <h2>다음 라운드를 기다려 주세요</h2>
+        <p class="muted">투표가 시작되면 화면이 자동으로 바뀌어요.</p>
       </section>${footer()}`;
   } else {
     const r = state.round;
@@ -168,17 +118,18 @@ function render() {
       const idx = state.my_choice ?? (local && local.sid === me.sid ? local.i : null);
       const who = idx !== null && r.candidates[idx] !== undefined ? r.candidates[idx] : null;
       html = `
-        <section class="card center">
-          <p class="kicker">투표 완료</p>
+        <section class="card state-card center">
+          <p class="status">투표 완료</p>
           <h2>${esc(r.title)}</h2>
-          ${who ? `<p class="choice">내 선택: <b>${esc(who)}</b></p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
+          ${who ? `<p class="choice"><strong>${esc(who)}</strong>에게 투표했어요.</p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
           <p class="muted">다음 라운드가 시작되면 자동으로 바뀌어요.</p>
         </section>${footer()}`;
     } else {
       html = `
-        <section class="card">
+        <section class="card voting">
+          <p class="status live">투표 중</p>
           <h2>${esc(r.title)}</h2>
-          <p class="muted">마음에 드는 복면가수를 눌러주세요. <b>한 번만</b> 투표할 수 있어요.</p>
+          <p class="muted">마음에 드는 복면가수를 눌러주세요. <strong>한 번만</strong> 투표할 수 있어요.</p>
           <div class="cands">
             ${r.candidates.map((c, i) => `<button class="cand" data-i="${i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(c)}</span></button>`).join("")}
           </div>
@@ -195,14 +146,15 @@ function footer() {
 }
 
 function bind() {
-  const lb = $("#loginBtn");
-  if (lb) lb.onclick = login;
+  const form = $("#loginForm");
+  if (form) form.onsubmit = e => { e.preventDefault(); login(); };
   const lo = $("#logout");
   if (lo) lo.onclick = e => { e.preventDefault(); me = null; localStorage.removeItem("mg_me"); lastKey = ""; render(); };
   document.querySelectorAll(".cand").forEach(b => b.onclick = () => confirmVote(Number(b.dataset.i)));
 }
 
 async function login() {
+  if ($("#loginBtn").disabled) return;
   const sid = $("#sid").value.trim(), name = $("#name").value.trim();
   const code = $("#code") ? $("#code").value.trim() : "";
   const err = $("#err");
@@ -220,18 +172,22 @@ async function login() {
 }
 
 function confirmVote(i) {
+  if (busy) return;
   const r = state.round, sheet = $("#sheet");
+  sheet.setAttribute("aria-labelledby", "vote-title");
   sheet.innerHTML = `
     <div class="sheet-box">
-      <p>이 복면가수에게 투표할까요?</p>
-      <h2>${esc(r.candidates[i])}</h2>
+      <p class="status">투표 확인</p>
+      <h2 id="vote-title">${esc(r.candidates[i])}에게 투표할까요?</h2>
       <p class="muted">투표 후에는 바꿀 수 없어요.</p>
-      <p id="verr" class="err"></p>
-      <button class="btn primary" id="yes">투표하기</button>
-      <button class="btn" id="no">취소</button>
+      <p id="verr" class="err" aria-live="polite"></p>
+      <div class="sheet-actions">
+        <button class="btn primary" id="yes">투표하기</button>
+        <button class="btn" id="no" autofocus>취소</button>
+      </div>
     </div>`;
-  sheet.classList.remove("hidden");
-  $("#no").onclick = () => sheet.classList.add("hidden");
+  sheet.showModal();
+  $("#no").onclick = () => sheet.close();
   $("#yes").onclick = async () => {
     if (busy) return;
     busy = true; $("#yes").disabled = true; $("#yes").textContent = "전송 중…";
@@ -240,12 +196,12 @@ function confirmVote(i) {
         p_code: me.code || "", p_device: DEVICE, p_candidate: i });
       if (res.ok) {
         localStorage.setItem("mg_voted_" + r.id, JSON.stringify({ sid: me.sid, i }));
-        sheet.classList.add("hidden");
+        sheet.close();
         lastKey = ""; render(); poll();
       } else {
         $("#verr").textContent = res.msg;
         $("#yes").remove(); $("#no").textContent = "닫기";
-        $("#no").onclick = () => { sheet.classList.add("hidden"); lastKey = ""; poll(); };
+        $("#no").onclick = () => { sheet.close(); lastKey = ""; poll(); };
       }
     } catch (e) {
       $("#verr").textContent = e.message;
@@ -262,10 +218,10 @@ async function poll() {
     needCode = !!s.need_code;
     const roundChanged = (state && state.round && state.round.id) !== (s.round && s.round.id);
     state = s;
-    if (roundChanged) $("#sheet").classList.add("hidden");
+    if (roundChanged) $("#sheet").close();
     render();
   } catch (e) {
-    if (!state) $("#app").innerHTML = `<section class="card center"><p class="err">${esc(e.message)}</p><p class="muted">잠시 후 자동으로 다시 연결해요.</p></section>`;
+    if (!state) $("#app").innerHTML = `<section class="card state-card center"><p class="err" role="status">${esc(e.message)}</p><p class="muted">잠시 후 자동으로 다시 연결해요.</p></section>`;
   }
   // 3~5초마다 확인 (400명이 동시에 요청하지 않도록 조금씩 다르게)
   if (!document.hidden) timer = setTimeout(poll, 3000 + Math.random() * 2000);
@@ -277,20 +233,24 @@ poll();
 // ======================= 관리자 화면 =======================
 function startAdmin() {
   document.title = "복면가왕 투표 · 관리자";
-  $("#topTitle").textContent = "관리자";
+  document.body.classList.add("admin");
+  $("#topContext").textContent = "관리자";
   let code = sessionStorage.getItem("mg_admin") || "";
   let data = null, tab = "rounds", stageId = null, timer = null;
   const app = $("#app"), sheet = $("#sheet");
 
   function showLogin(msg) {
     app.innerHTML = `
-      <section class="card">
+      <section class="card login-card">
         <h2>관리자 로그인</h2>
-        <label>어드민 코드<input id="acode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <p id="aerr" class="err">${esc(msg || "")}</p>
-        <button class="btn primary" id="alogin">로그인</button>
+        <form class="login-form" id="adminLoginForm">
+          <label>어드민 코드<input id="acode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <p id="aerr" class="err" aria-live="polite">${esc(msg || "")}</p>
+          <button class="btn primary" type="submit">로그인</button>
+        </form>
       </section>`;
-    $("#alogin").onclick = async () => {
+    $("#adminLoginForm").onsubmit = async e => {
+      e.preventDefault();
       const c = $("#acode").value.normalize("NFC").replace(/\s/g, "");
       try {
         const tok = await rpc("admin_login", { p_code: c });
@@ -320,14 +280,15 @@ function startAdmin() {
 
   function bars(r, big) {
     const max = Math.max(1, ...r.counts);
+    const tag = big ? "div" : "button";
     return r.candidates.map((c, i) => {
       const n = r.counts[i] || 0, adv = r.advanced.includes(i);
       const pct = r.total ? Math.round(n * 100 / r.total) : 0;
-      return `<div class="bar ${adv ? "adv" : ""}" ${big ? "" : `data-act="adv" data-id="${r.id}" data-i="${i}"`}>
-        <div class="fill" style="width:${n * 100 / max}%"></div>
+      return `<${tag} class="bar ${adv ? "adv" : ""}" ${big ? "" : `type="button" data-act="adv" data-id="${r.id}" data-i="${i}" aria-pressed="${adv}"`}>
+        <span class="fill" style="width:${n * 100 / max}%" aria-hidden="true"></span>
         <span class="num">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(c)}</span>
         ${adv ? `<span class="star">진출</span>` : ""}
-        <span class="ct">${n}표 · ${pct}%</span></div>`;
+        <span class="ct">${n}표 · ${pct}%</span></${tag}>`;
     }).join("");
   }
 
@@ -337,22 +298,24 @@ function startAdmin() {
     let body = "";
     if (tab === "rounds") {
       body = `
-        <section class="card">
-          <div class="row"><h3 style="flex:1;margin:0">${open ? `지금 투표 중: ${esc(open.title)}` : "지금 진행 중인 투표 없음"}</h3></div>
+        <section class="card overview">
+          <h2>${open ? `투표 중 · ${esc(open.title)}` : "진행 중인 투표 없음"}</h2>
           <p class="muted">${open ? `${open.total}명 투표함 · 명단 ${data.students}명` : `명단 ${data.students}명`}</p>
           <button class="btn primary" data-act="new">+ 새 라운드 만들기</button>
         </section>
         ${data.rounds.slice().reverse().map(r => `
           <section class="card">
-            <h3>${esc(r.title)}
-              <span class="badge b-${r.status}">${{ ready: "대기", open: "투표 중", closed: "마감" }[r.status]}</span></h3>
+            <div class="round-heading">
+              <h3>${esc(r.title)}</h3>
+              <span class="badge b-${r.status}">${{ ready: "대기", open: "투표 중", closed: "마감" }[r.status]}</span>
+            </div>
             <p class="muted">총 ${r.total}표 ${r.status === "closed" ? "· 진출자를 누르면 선택/해제돼요" : ""}</p>
-            ${bars(r)}
+            <div class="results">${bars(r)}</div>
             <div class="row">
-              ${r.status === "ready" ? `<button class="btn small green" data-act="open" data-id="${r.id}">투표 시작</button>` : ""}
+              ${r.status === "ready" ? `<button class="btn small gold" data-act="open" data-id="${r.id}">투표 시작</button>` : ""}
               ${r.status === "open" ? `<button class="btn small primary" data-act="close" data-id="${r.id}">투표 마감</button>` : ""}
               ${r.status === "closed" ? `<button class="btn small gray" data-act="open" data-id="${r.id}">다시 열기</button>` : ""}
-              ${r.status === "closed" && r.advanced.length ? `<button class="btn small green" data-act="next" data-id="${r.id}">진출자로 다음 라운드</button>` : ""}
+              ${r.status === "closed" && r.advanced.length ? `<button class="btn small gold" data-act="next" data-id="${r.id}">진출자로 다음 라운드</button>` : ""}
               <button class="btn small gray" data-act="stage" data-id="${r.id}">크게 보기</button>
               <button class="btn small gray" data-act="edit" data-id="${r.id}">수정</button>
               <button class="btn small danger" data-act="reset" data-id="${r.id}">표 초기화</button>
@@ -362,17 +325,17 @@ function startAdmin() {
     } else {
       const link = location.origin + location.pathname;
       body = `
-        <section class="card">
+        <section class="card admin-settings">
           <h3>학생용 투표 링크</h3>
           <p style="word-break:break-all"><b>${esc(link)}</b></p>
           <button class="btn" data-act="copy">링크 복사</button>
-          <div class="center" style="margin-top:14px">
-            <img alt="QR" width="220" height="220" style="background:#fff;padding:10px;border-radius:12px"
+          <div class="center">
+            <img class="qr-code" alt="학생용 투표 링크 QR 코드" width="220" height="220"
               src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(link)}">
             <p class="hint">이 QR을 화면에 띄우거나 출력해서 학생들이 찍게 하세요.</p>
           </div>
         </section>
-        <section class="card">
+        <section class="card admin-settings">
           <h3>관리자 링크</h3>
           <p style="word-break:break-all">${esc(link)}#admin</p>
           <p class="hint">이 주소는 학생들에게 알려주지 마세요. (알아도 어드민 코드 없이는 못 들어와요)</p>
@@ -382,51 +345,58 @@ function startAdmin() {
     const keepPaste = $("#paste") ? $("#paste").value : null;
     const msg = $("#rmsg") ? $("#rmsg").innerHTML : "";
     app.innerHTML = `
-      <div class="tabs">
-        <button data-tab="rounds" class="${tab === "rounds" ? "on" : ""}">라운드</button>
-        <button data-tab="settings" class="${tab === "settings" ? "on" : ""}">링크/QR</button>
-      </div>${body}`;
+      <div class="tabs" role="group" aria-label="관리 화면">
+        <button data-tab="rounds" aria-pressed="${tab === "rounds"}">라운드</button>
+        <button data-tab="settings" aria-pressed="${tab === "settings"}">링크/QR</button>
+      </div>
+      <div class="admin-grid">${body}</div>`;
     if (keepPaste !== null && $("#paste")) $("#paste").value = keepPaste;
     if ($("#rmsg")) $("#rmsg").innerHTML = msg;
   }
 
   function roundEditor(title, cands, onSave, heading) {
     const list = cands.length >= 2 ? cands : cands.concat(["", ""]).slice(0, 2);
+    sheet.setAttribute("aria-labelledby", "editor-title");
     sheet.innerHTML = `
-      <div class="sheet-box left">
-        <h2>${esc(heading)}</h2>
+      <div class="sheet-box">
+        <h2 id="editor-title">${esc(heading)}</h2>
         <label>라운드 이름<input id="rt" value="${esc(title)}" placeholder="예: 1라운드 1조"></label>
         ${list.map((c, i) => `<label>후보 ${i + 1}<input class="rc" value="${esc(c)}" placeholder="${i === 0 ? "예: 황금박쥐" : "예: 핑크토끼"}"></label>`).join("")}
-        <p id="rerr" class="err"></p>
-        <button class="btn primary" id="rsave">저장</button>
-        <button class="btn" id="rcancel">취소</button>
+        <p id="rerr" class="err" aria-live="polite"></p>
+        <div class="sheet-actions">
+          <button class="btn primary" id="rsave">저장</button>
+          <button class="btn" id="rcancel">취소</button>
+        </div>
       </div>`;
-    sheet.classList.remove("hidden");
-    $("#rcancel").onclick = () => sheet.classList.add("hidden");
+    sheet.showModal();
+    $("#rcancel").onclick = () => sheet.close();
     $("#rsave").onclick = async () => {
       const t = $("#rt").value.trim();
       const c = [...document.querySelectorAll(".rc")].map(x => x.value.trim());
       if (!t) return $("#rerr").textContent = "라운드 이름을 입력하세요.";
       if (c.some(x => !x)) return $("#rerr").textContent = "후보 이름을 모두 입력하세요.";
-      try { await onSave(t, c); sheet.classList.add("hidden"); refresh(); }
+      try { await onSave(t, c); sheet.close(); refresh(); }
       catch (e) { $("#rerr").textContent = e.message; }
     };
   }
 
   function confirmBox(text, onYes) {
-    sheet.innerHTML = `<div class="sheet-box"><h2>${esc(text)}</h2>
-      <button class="btn primary" id="cy">확인</button><button class="btn" id="cn">취소</button></div>`;
-    sheet.classList.remove("hidden");
-    $("#cn").onclick = () => sheet.classList.add("hidden");
+    sheet.setAttribute("aria-labelledby", "confirm-title");
+    sheet.innerHTML = `<div class="sheet-box"><h2 id="confirm-title">${esc(text)}</h2>
+      <div class="sheet-actions"><button class="btn primary" id="cy">확인</button><button class="btn" id="cn" autofocus>취소</button></div></div>`;
+    sheet.showModal();
+    $("#cn").onclick = () => sheet.close();
     $("#cy").onclick = async () => {
       try { await onYes(); } catch (e) { alertMsg(e.message); return; }
-      sheet.classList.add("hidden"); refresh();
+      sheet.close(); refresh();
     };
   }
   function alertMsg(t) {
-    sheet.innerHTML = `<div class="sheet-box"><p class="err">${esc(t)}</p><button class="btn" id="cn">닫기</button></div>`;
-    sheet.classList.remove("hidden");
-    $("#cn").onclick = () => sheet.classList.add("hidden");
+    sheet.setAttribute("aria-labelledby", "message-title");
+    sheet.innerHTML = `<div class="sheet-box"><p id="message-title" class="err">${esc(t)}</p><button class="btn" id="cn">닫기</button></div>`;
+    if (!sheet.open) sheet.showModal();
+    $("#cn").focus();
+    $("#cn").onclick = () => sheet.close();
   }
 
   function renderStage() {
@@ -434,9 +404,13 @@ function startAdmin() {
     let st = $("#stage");
     if (!r) { if (st) st.remove(); stageId = null; return; }
     if (!st) { st = document.createElement("div"); st.id = "stage"; st.className = "stage"; document.body.appendChild(st); }
-    st.innerHTML = `<button class="btn small gray close" id="stageClose">닫기</button>
-      <h1>${esc(r.title)}</h1>${bars(r, true)}
-      <p class="muted center" style="font-size:2.5vh">총 ${r.total}표 ${r.status === "open" ? "· 투표 진행 중" : ""}</p>`;
+    st.innerHTML = `<button class="btn small close" id="stageClose">닫기</button>
+      <div class="stage-inner">
+        <img class="stage-logo" src="./assets/masked-singer-logo.png" width="445" height="265" alt="미스터리 음악쇼 복면가왕">
+        <h2>${esc(r.title)}</h2>
+        <div class="results">${bars(r, true)}</div>
+        <p class="muted center stage-total">총 ${r.total}표 ${r.status === "open" ? "· 투표 진행 중" : ""}</p>
+      </div>`;
     $("#stageClose").onclick = () => { st.remove(); stageId = null; };
   }
 

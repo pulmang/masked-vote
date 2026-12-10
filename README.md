@@ -7,7 +7,10 @@
 
 ## 파일
 - `index.html`: 학생 화면과 관리자 화면이 모두 들어 있는 웹페이지 (GitHub Pages로 배포)
+- `styles.css`와 `assets/`: 학생·관리자·현장 결과 화면에 사용되는 스타일과 이미지
 - `setup.sql`: Supabase(무료 DB)에 처음 한 번 실행하는 설치 SQL. 맨 아래 어드민 코드를 바꾸고 실행하세요.
+
+복면가왕 로고는 위키미디어 공용의 Cramk777 파일을 수정 없이 사용했어요. [로고 원본](https://commons.wikimedia.org/wiki/File:The_King_of_Mask_Singer_logo.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## 구조
 - 서버: Supabase. 테이블은 웹에서 직접 못 읽고, `setup.sql`의 함수로만 접근해요. 중복 투표는 DB의 unique 규칙으로 막아요.
