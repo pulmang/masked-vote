@@ -244,7 +244,7 @@ let timer = null;
 async function poll() {
   clearTimeout(timer);
   try {
-    const s = await rpc("get_state", { p_sid: me ? me.sid : "", p_device: DEVICE });
+    const s = await rpc("get_state", { p_sid: me ? me.sid : "", p_name: me ? me.name : "", p_code: me ? (me.code || "") : "", p_device: DEVICE });
     needCode = !!s.need_code;
     const roundChanged = (state && state.round && state.round.id) !== (s.round && s.round.id);
     state = s;
@@ -279,8 +279,9 @@ function startAdmin() {
     $("#alogin").onclick = async () => {
       const c = $("#acode").value.normalize("NFC").replace(/\s/g, "");
       try {
-        if (await rpc("admin_login", { p_code: c })) {
-          code = c; sessionStorage.setItem("mg_admin", c); refresh();
+        const tok = await rpc("admin_login", { p_code: c });
+        if (tok) {
+          code = tok; sessionStorage.setItem("mg_admin", tok); refresh();
         } else $("#aerr").textContent = "어드민 코드가 틀렸습니다.";
       } catch (e) { $("#aerr").textContent = e.message; }
     };
@@ -297,7 +298,7 @@ function startAdmin() {
       data = await call("admin_overview");
       render();
     } catch (e) {
-      if (/어드민 코드/.test(e.message)) { code = ""; sessionStorage.removeItem("mg_admin"); return showLogin(e.message); }
+      if (/어드민 코드|로그인/.test(e.message)) { code = ""; sessionStorage.removeItem("mg_admin"); return showLogin(e.message); }
       if (!data) app.innerHTML = `<p class="err center">${esc(e.message)}</p>`;
     }
     timer = setTimeout(refresh, 2000);
@@ -495,6 +496,7 @@ function startAdmin() {
         await navigator.clipboard.writeText(location.origin + location.pathname);
         t.textContent = "복사됨!";
       } else if (act === "logout") {
+        rpc("admin_logout", { p_code: code }).catch(() => {});
         sessionStorage.removeItem("mg_admin"); code = ""; showLogin();
       }
     } catch (err) { t.disabled = false; alertMsg(err.message); }
