@@ -109,7 +109,8 @@ function render() {
   } else {
     const r = state.round;
     const mine = localVoted(r.id);
-    const voted = state.voted || mine !== null;
+    const voted = !!state.voted;   // 서버 기준: 표 초기화하면 다시 투표할 수 있음
+    if (!voted && mine !== null) localStorage.removeItem("mg_voted_" + r.id);
     key = "r" + r.id + voted + JSON.stringify(r.candidates) + r.title;
     if (key === lastKey) return;
     if (voted) {
@@ -195,6 +196,7 @@ function confirmVote(i) {
         p_code: me.code || "", p_device: DEVICE, p_candidate: i });
       if (res.ok) {
         localStorage.setItem("mg_voted_" + r.id, JSON.stringify({ sid: me.sid, i }));
+        state.voted = true; state.my_choice = i;
         sheet.close();
         lastKey = ""; render(); poll();
       } else {
@@ -314,7 +316,6 @@ function startAdmin() {
               ${r.status === "open" ? `<button class="btn small primary" data-act="close" data-id="${r.id}">투표 마감</button>` : ""}
               ${r.status === "closed" ? `<button class="btn small gray" data-act="open" data-id="${r.id}">다시 열기</button>` : ""}
               ${r.status === "closed" && r.advanced.length ? `<button class="btn small gold" data-act="next" data-id="${r.id}">진출자로 다음 라운드</button>` : ""}
-              <button class="btn small gray" data-act="stage" data-id="${r.id}">크게 보기</button>
               <button class="btn small gray" data-act="edit" data-id="${r.id}">수정</button>
               <button class="btn small danger" data-act="reset" data-id="${r.id}">표 초기화</button>
               <button class="btn small danger" data-act="del" data-id="${r.id}">삭제</button>
