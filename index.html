@@ -118,7 +118,7 @@ function render() {
       <section class="card state-card center">
         <p class="status">투표 대기</p>
         <h2>다음 라운드를 기다려 주세요</h2>
-        <p class="muted">투표가 시작되면 화면이 자동으로 바뀌어요.</p>
+        <p class="muted">투표가 시작될 때까지 기다려 주세요.</p>
       </section>${footer()}`;
   } else {
     const r = state.round;
@@ -136,7 +136,7 @@ function render() {
           <p class="status">투표 완료</p>
           <h2>${esc(r.title)}</h2>
           ${who ? `<p class="choice">${voteMessage(r.id, me.sid, who)}</p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
-          <p class="muted">다음 라운드가 시작되면 자동으로 바뀌어요.</p>
+          <p class="muted">다음 라운드가 시작될 때까지 기다려 주세요.</p>
         </section>${footer()}`;
     } else {
       html = `
