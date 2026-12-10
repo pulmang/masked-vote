@@ -1,1 +1,5 @@
-TalkFile_학년-반-번호-이름.xlsx.xlsx
+# 학생 명단 같은 엑셀 파일 (개인정보라 올리지 않기)
+*.xlsx
+
+# 부하 테스트 스크립트
+vote_load_test.py
