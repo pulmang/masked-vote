@@ -262,3 +262,100 @@ grant execute on function check_student(text,text,text), get_state(text,text),
 
 -- ★★★ 여기 어드민 코드를 바꾸세요 ★★★
 insert into settings(admin_code) values ('어드민코드바꾸세요');
+
+-- =====================================================================
+-- 보안 패치 (2026-12-10)
+--  1) 관리자: 어드민 코드는 admin_login 에서만 받고, 대신 랜덤 세션 토큰(12시간)을 줌.
+--     다른 관리자 함수는 모두 이 토큰을 서버에서 확인함.
+--  2) admin_login 은 같은 IP에서 10분에 10번 틀리면 10분 동안 잠금 (코드 무차별 대입 방지)
+--  3) get_state: 학번만 넣어서 남의 투표 여부/선택을 볼 수 없게, 학번+이름(+확인코드)이 맞아야 보여줌
+-- =====================================================================
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists admin_sessions (
+  token   text primary key,
+  expires timestamptz not null
+);
+create table if not exists admin_fails (
+  ip text not null,
+  at timestamptz not null default now()
+);
+create index if not exists admin_fails_ip_at on admin_fails(ip, at);
+alter table admin_sessions enable row level security;
+alter table admin_fails   enable row level security;
+
+create or replace function _client_ip() returns text
+language plpgsql stable as $$
+declare h json;
+begin
+  begin h := current_setting('request.headers', true)::json; exception when others then h := null; end;
+  return coalesce(h->>'cf-connecting-ip',
+                  split_part(coalesce(h->>'x-forwarded-for',''), ',', 1),
+                  h->>'x-real-ip', '?');
+end $$;
+
+-- 관리자 함수들이 쓰는 확인: 이제 "어드민 코드"가 아니라 "로그인 토큰"을 확인
+create or replace function _is_admin(p_code text) returns boolean
+language sql security definer set search_path = public stable as $$
+  select length(coalesce(p_code,'')) >= 32
+     and exists(select 1 from admin_sessions where token = p_code and expires > now())
+$$;
+
+drop function if exists admin_login(text);
+create function admin_login(p_code text) returns text   -- 맞으면 토큰, 틀리면 null
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_ip text := _client_ip(); t text;
+begin
+  delete from admin_fails where at < now() - interval '1 day';
+  delete from admin_sessions where expires < now();
+  if (select count(*) from admin_fails where ip = v_ip and at > now() - interval '10 minutes') >= 10 then
+    raise exception '로그인 시도가 너무 많아요. 10분 뒤에 다시 해주세요.';
+  end if;
+  if not exists(select 1 from settings where admin_code = p_code) then
+    insert into admin_fails(ip) values (v_ip);
+    return null;
+  end if;
+  t := encode(gen_random_bytes(24), 'hex');
+  insert into admin_sessions(token, expires) values (t, now() + interval '12 hours');
+  return t;
+end $$;
+
+create or replace function admin_logout(p_code text) returns void
+language sql security definer set search_path = public as $$
+  delete from admin_sessions where token = p_code
+$$;
+
+-- 학생 화면 상태: 학번+이름이 맞을 때만 그 학번의 투표 여부/선택을 알려줌
+create or replace function get_state(p_sid text, p_name text, p_code text, p_device text)
+returns json
+language plpgsql security definer set search_path = public stable as $$
+declare r rounds; v votes; me_ok boolean;
+begin
+  me_ok := coalesce(p_sid,'') <> '' and _check_student(p_sid, p_name, p_code) is null;
+  select * into r from rounds where status = 'open' order by id desc limit 1;
+  if not found then
+    return json_build_object('round', null,
+      'need_code', exists(select 1 from students where coalesce(code,'') <> ''));
+  end if;
+  select * into v from votes
+   where round_id = r.id
+     and ((me_ok and sid = _norm(p_sid)) or (coalesce(length(p_device),0) >= 8 and device_id = p_device))
+   limit 1;
+  return json_build_object(
+    'round', json_build_object('id', r.id, 'title', r.title, 'candidates', r.candidates),
+    'voted', found,
+    'my_choice', case when found and me_ok and v.sid = _norm(p_sid) then v.candidate end,
+    'need_code', exists(select 1 from students where coalesce(code,'') <> ''));
+end $$;
+
+-- 옛 버전(학번만으로 조회되던 것)은 기기 기준으로만 알려주게 바꿈 (예전 화면 호환용)
+create or replace function get_state(p_sid text default '', p_device text default '')
+returns json
+language sql security definer set search_path = public stable as $$
+  select get_state('', '', '', p_device)
+$$;
+
+revoke execute on function _client_ip() from public, anon, authenticated;
+revoke execute on function _is_admin(text) from public, anon, authenticated;
+grant execute on function admin_login(text), admin_logout(text),
+  get_state(text,text,text,text), get_state(text,text) to anon, authenticated;
