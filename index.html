@@ -78,6 +78,20 @@ let state = null, needCode = false, busy = false, lastKey = "";
 
 function localVoted(roundId) { return localStorage.getItem("mg_voted_" + roundId); }
 
+function voteMessage(roundId, sid, candidate) {
+  const name = `<strong>${esc(candidate)}</strong>`;
+  const messages = [
+    `한 표의 주인공은 ${name}!`,
+    `${name}의 무대에 한 표를 보냈어요.`,
+    `내 마음을 사로잡은 목소리, ${name}!`,
+    `오늘 내가 응원한 복면가수는 ${name}!`,
+    `이번 라운드의 내 선택은 ${name}!`,
+    `무대의 여운을 한 표로, ${name}!`,
+  ];
+  const voterOffset = [...sid].reduce((sum, char) => sum + char.codePointAt(0), 0);
+  return messages[(Number(roundId) + voterOffset) % messages.length];
+}
+
 function render() {
   const app = $("#app");
   let html, key;
@@ -121,7 +135,7 @@ function render() {
         <section class="card state-card center">
           <p class="status">투표 완료</p>
           <h2>${esc(r.title)}</h2>
-          ${who ? `<p class="choice"><strong>${esc(who)}</strong>에게 투표했어요.</p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
+          ${who ? `<p class="choice">${voteMessage(r.id, me.sid, who)}</p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
           <p class="muted">다음 라운드가 시작되면 자동으로 바뀌어요.</p>
         </section>${footer()}`;
     } else {
