@@ -4,74 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>복면가왕 투표</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%23111%27 d=%27M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z%27/%3E%3Cpath fill=%27%23E4002B%27 fill-rule=%27evenodd%27 d=%27M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
 <script>
 // ★★★ 이 두 줄만 내 Supabase 정보로 바꾸세요 ★★★
 window.SUPABASE_URL = "https://retmgqebbuhylbcqbrbq.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_I1Gugf8SJaTKhMIZJw_77A_KvFPA9fO";
 </script>
 <style>
+/* Swiss: 흰 바탕 · 산세리프 한 가족 · 스위스 레드 하나 · 1px 선 · 왼쪽 정렬 */
+:root{--ink:#111;--red:#E4002B;--line:#111;--soft:#F7F7F8;--sub:#5f5f66}
 *{box-sizing:border-box}
-body{margin:0;word-break:keep-all;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#16121f;color:#f3eefc;-webkit-tap-highlight-color:transparent}
-.top{position:sticky;top:0;z-index:5;padding:14px 16px;font-weight:800;font-size:18px;background:#221a33;border-bottom:1px solid #3a2e52;display:flex;align-items:center;gap:8px}
-.top .sp{flex:1}
-.top button{font-size:13px;padding:6px 10px}
-main{max-width:640px;margin:0 auto;padding:16px}
-.card{background:#221a33;border:1px solid #3a2e52;border-radius:16px;padding:18px;margin-bottom:14px}
-h2{margin:0 0 8px;font-size:20px}
-h3{margin:0 0 8px;font-size:16px}
-.muted{color:#a99bc4;font-size:14px;line-height:1.5}
-.center{text-align:center}
-.err{color:#ff7a90;font-size:14px;min-height:1em;margin:6px 0}
-.ok{color:#7ee2a8;font-size:14px}
-label{display:block;font-size:14px;color:#cfc3e6;margin:10px 0}
-input,textarea,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #4a3b66;background:#16121f;color:#fff;font-size:16px;font-family:inherit}
+body{margin:0;word-break:keep-all;font-family:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#FFFFFF;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:5;padding:12px 16px;font-weight:700;font-size:17px;letter-spacing:-.01em;background:#FFFFFF;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.top .logo{display:inline-flex;width:30px;height:30px}
+.top .logo svg,.hero-icon svg{width:100%;height:100%}
+main{max-width:640px;margin:0 auto;padding:0 16px 32px}
+.card{border-top:1px solid var(--line);padding:20px 0 22px;margin:0}
+main>.card:first-child,.tabs+.card{border-top:0}
+h2{margin:0 0 8px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+h3{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--sub);font-size:14px;line-height:1.55;margin:6px 0}
+.center{text-align:left}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0;font-weight:600}
+.ok{color:var(--ink);font-size:14px;font-weight:600}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:14px 0 0}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-size:18px;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-bottom:2px solid var(--red);padding-bottom:11px}
 textarea{min-height:110px;resize:vertical}
-.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #4a3b66;background:#2d2342;color:#fff;font-size:16px;font-weight:700;font-family:inherit}
-.btn:disabled{opacity:.5}
-.btn.primary{background:#e2335f;border-color:#e2335f}
-.btn.small{display:inline-block;width:auto;padding:8px 12px;font-size:14px;margin:4px 4px 0 0}
-.btn.green{background:#1f8a55;border-color:#1f8a55}
-.btn.gray{background:#3b3150}
-.btn.danger{background:transparent;color:#ff7a90;border-color:#7a3046}
-.big-emoji{font-size:56px;margin:8px 0}
-.choice{font-size:18px}
-.cands{display:grid;gap:10px;margin-top:12px}
-.cand{display:flex;align-items:center;gap:12px;text-align:left;padding:18px 16px;border-radius:14px;border:2px solid #4a3b66;background:#2d2342;color:#fff;font-size:19px;font-weight:700;font-family:inherit}
-.cand:active{background:#e2335f;border-color:#e2335f}
-.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:50%;background:#16121f;font-size:15px}
-.who{text-align:center;font-size:13px;color:#a99bc4}
-.who a{color:#cfc3e6}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.btn{display:block;width:100%;padding:15px 16px;margin-top:10px;border-radius:0;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:16px;font-weight:700;font-family:inherit;text-align:left}
+.btn:disabled{opacity:.4}
+.btn.primary{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;font-size:14px;margin:6px 6px 0 0}
+.btn.green{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.btn.gray{background:#FFFFFF}
+.btn.danger{background:#FFFFFF;color:var(--red);border-color:var(--red)}
+.hero-icon{width:72px;height:72px;margin:4px 0 14px}
+.kicker{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}
+.choice{font-size:20px;margin:10px 0;border-left:4px solid var(--red);padding-left:12px}
+.cands{display:grid;margin-top:16px;border-top:1px solid var(--line)}
+.cand{display:flex;align-items:baseline;gap:16px;text-align:left;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:700;font-family:inherit;letter-spacing:-.02em}
+.cand .num{font-size:44px;line-height:1;color:var(--red);font-weight:700;letter-spacing:-.05em;min-width:58px;font-variant-numeric:tabular-nums}
+.cand:active{background:var(--red);color:#FFFFFF}
+.cand:active .num{color:#FFFFFF}
+.who{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:0;font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.hidden{display:none}
-.sheet-box{background:#221a33;width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:22px 18px 28px;text-align:center;max-height:90vh;overflow:auto}
-.sheet-box.left{text-align:left}
-.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:6px}
-.b-ready{background:#3b3150;color:#cfc3e6}
-.b-open{background:#e2335f;color:#fff;animation:pulse 1.4s infinite}
-.b-closed{background:#2c4a3a;color:#9ff0c2}
-@keyframes pulse{50%{opacity:.6}}
-.bar{position:relative;margin:8px 0;padding:10px 12px;border-radius:10px;background:#16121f;overflow:hidden;display:flex;align-items:center;gap:8px;cursor:pointer;border:2px solid transparent}
-.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#4b2a63;z-index:0;transition:width .4s}
+.sheet-box{background:#FFFFFF;width:100%;max-width:640px;border-top:4px solid var(--red);padding:22px 18px 28px;text-align:left;max-height:90vh;overflow:auto}
+.badge{display:inline-block;padding:2px 7px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:8px;border:1px solid var(--line);letter-spacing:0}
+.b-ready{color:var(--sub);border-color:#BDBDC2}
+.b-open{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.b-closed{color:var(--ink)}
+.bar{position:relative;margin:0;padding:12px 0;border-bottom:1px solid #D6D6DA;overflow:hidden;display:flex;align-items:baseline;gap:12px;cursor:pointer}
+.bar:first-of-type{border-top:1px solid var(--line)}
+.bar .fill{position:absolute;left:0;bottom:0;height:3px;background:var(--red);z-index:0;transition:width .4s}
 .bar>*:not(.fill){position:relative;z-index:1}
+.bar .num{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:28px}
 .bar .nm{flex:1;font-weight:700}
-.bar .ct{font-variant-numeric:tabular-nums}
-.bar.adv{border-color:#f5c542}
-.bar.adv .fill{background:#6b5216}
-.star{font-size:12px;background:#f5c542;color:#16121f;border-radius:6px;padding:2px 6px;font-weight:800}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #4a3b66;background:#221a33;color:#cfc3e6;font-weight:700;font-family:inherit;font-size:15px}
-.tabs button.on{background:#e2335f;border-color:#e2335f;color:#fff}
-.hint{font-size:13px;color:#a99bc4;margin-top:6px}
-.stage{position:fixed;inset:0;background:#0e0a16;z-index:30;padding:5vh 6vw;overflow:auto}
-.stage h1{font-size:6vh;margin:0 0 3vh;text-align:center}
-.stage .bar{padding:2.2vh 2vw;font-size:min(4vh,5vw);cursor:default}
-.bar .ct{white-space:nowrap}
+.bar .ct{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.bar.adv{box-shadow:inset 4px 0 0 var(--red);padding-left:12px}
+.star{font-size:12px;background:var(--red);color:#FFFFFF;padding:2px 6px;font-weight:700}
+.row{display:flex;gap:0;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tabs{display:flex;gap:24px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.tabs button{padding:14px 0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--sub);font-weight:700;font-family:inherit;font-size:16px;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--red)}
+.hint{font-size:13px;color:var(--sub);margin-top:6px}
+.stage{position:fixed;inset:0;background:#FFFFFF;z-index:30;padding:6vh 6vw;overflow:auto}
+.stage h1{font-size:9vh;line-height:1;margin:0 0 4vh;text-align:left;letter-spacing:-.04em;border-bottom:1px solid var(--line);padding-bottom:2vh}
+.stage .bar{padding:2.4vh 0;font-size:min(5vh,6vw);cursor:default}
+.stage .bar .num{font-size:1.4em;min-width:2.2em}
+.stage .bar .fill{height:6px}
+.stage .bar.adv{padding-left:2vw;box-shadow:inset 8px 0 0 var(--red)}
 .stage .close{position:fixed;top:12px;right:12px}
+.stage .bar:first-of-type{border-top:0}
+.cands .cand:last-child{border-bottom:0}
 </style>
 </head>
 <body>
-<header class="top">🎭 <span id="topTitle">복면가왕 투표</span></header>
+<header class="top"><span class="logo"></span><span id="topTitle">복면가왕 투표</span></header>
 <main id="app"><p class="muted center">불러오는 중…</p></main>
 <div id="sheet" class="sheet hidden"></div>
 <script>
@@ -98,6 +108,10 @@ function esc(s) {
 }
 function $(sel) { return document.querySelector(sel); }
 
+// 가면 + 왕관 아이콘 (직접 그린 SVG)
+const MASK_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#111" d="M22 17 L24 7 L29 12 L32 5 L35 12 L40 7 L42 17 Z"/><path fill="#E4002B" fill-rule="evenodd" d="M4 26 C12 18 26 19 32 25 C38 19 52 18 60 26 C62 39 51 48 41 44 C37 42 35 39 32 39 C29 39 27 42 23 44 C13 48 2 39 4 26 Z M12 30 C15 26 22 26 26 31 C22 35 15 35 12 30 Z M38 31 C42 26 49 26 52 30 C49 35 42 35 38 31 Z"/></svg>`;
+
+document.querySelector('.logo').innerHTML = MASK_SVG;
 // ======================= 학생 투표 화면 =======================
 function startStudent() {
 // ---- 기기 ID (이 폰을 구분하는 값) ----
@@ -139,7 +153,7 @@ function render() {
     if (key === lastKey) return;
     html = `
       <section class="card center">
-        <div class="big-emoji">🎤</div>
+        <div class="hero-icon">${MASK_SVG}</div>
         <h2>다음 투표를 기다리는 중…</h2>
         <p class="muted">투표가 시작되면 화면이 자동으로 바뀌어요.<br>이 화면을 켜두세요!</p>
       </section>${footer()}`;
@@ -155,8 +169,8 @@ function render() {
       const who = idx !== null && r.candidates[idx] !== undefined ? r.candidates[idx] : null;
       html = `
         <section class="card center">
-          <div class="big-emoji">✅</div>
-          <h2>${esc(r.title)} 투표 완료!</h2>
+          <p class="kicker">투표 완료</p>
+          <h2>${esc(r.title)}</h2>
           ${who ? `<p class="choice">내 선택: <b>${esc(who)}</b></p>` : `<p class="muted">이 학번 또는 이 핸드폰으로 이미 투표했어요.</p>`}
           <p class="muted">다음 라운드가 시작되면 자동으로 바뀌어요.</p>
         </section>${footer()}`;
@@ -166,7 +180,7 @@ function render() {
           <h2>${esc(r.title)}</h2>
           <p class="muted">마음에 드는 복면가수를 눌러주세요. <b>한 번만</b> 투표할 수 있어요.</p>
           <div class="cands">
-            ${r.candidates.map((c, i) => `<button class="cand" data-i="${i}"><span class="num">${i + 1}</span>${esc(c)}</button>`).join("")}
+            ${r.candidates.map((c, i) => `<button class="cand" data-i="${i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(c)}</span></button>`).join("")}
           </div>
         </section>${footer()}`;
     }
@@ -311,7 +325,7 @@ function startAdmin() {
       const pct = r.total ? Math.round(n * 100 / r.total) : 0;
       return `<div class="bar ${adv ? "adv" : ""}" ${big ? "" : `data-act="adv" data-id="${r.id}" data-i="${i}"`}>
         <div class="fill" style="width:${n * 100 / max}%"></div>
-        <span class="num">${i + 1}</span><span class="nm">${esc(c)}</span>
+        <span class="num">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(c)}</span>
         ${adv ? `<span class="star">진출</span>` : ""}
         <span class="ct">${n}표 · ${pct}%</span></div>`;
     }).join("");
@@ -335,8 +349,8 @@ function startAdmin() {
             <p class="muted">총 ${r.total}표 ${r.status === "closed" ? "· 진출자를 누르면 선택/해제돼요" : ""}</p>
             ${bars(r)}
             <div class="row">
-              ${r.status === "ready" ? `<button class="btn small green" data-act="open" data-id="${r.id}">▶ 투표 시작</button>` : ""}
-              ${r.status === "open" ? `<button class="btn small primary" data-act="close" data-id="${r.id}">■ 투표 마감</button>` : ""}
+              ${r.status === "ready" ? `<button class="btn small green" data-act="open" data-id="${r.id}">투표 시작</button>` : ""}
+              ${r.status === "open" ? `<button class="btn small primary" data-act="close" data-id="${r.id}">투표 마감</button>` : ""}
               ${r.status === "closed" ? `<button class="btn small gray" data-act="open" data-id="${r.id}">다시 열기</button>` : ""}
               ${r.status === "closed" && r.advanced.length ? `<button class="btn small green" data-act="next" data-id="${r.id}">진출자로 다음 라운드</button>` : ""}
               <button class="btn small gray" data-act="stage" data-id="${r.id}">크게 보기</button>
