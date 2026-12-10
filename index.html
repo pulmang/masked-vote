@@ -272,7 +272,7 @@ function startAdmin() {
     app.innerHTML = `
       <section class="card">
         <h2>관리자 로그인</h2>
-        <label>어드민 코드<input id="acode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc"></label>
+        <label>어드민 코드<input id="acode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <p id="aerr" class="err">${esc(msg || "")}</p>
         <button class="btn primary" id="alogin">로그인</button>
       </section>`;
