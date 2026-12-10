@@ -17,3 +17,4 @@
 ## 수정하는 법
 1. `index.html`을 고쳐서 커밋하면 1~2분 뒤 사이트에 반영돼요.
 2. DB 함수를 바꾸려면 Supabase의 SQL Editor에서 해당 `create or replace function ...`만 다시 실행하세요. 테이블을 지우는 맨 위 `drop table` 부분은 실제 데이터가 있으면 실행하지 마세요.
+3. 학생 명단(학번, 이름)은 관리자 화면에서 바꾸지 않고 Supabase DB의 students 테이블에 직접 넣어요. 지금 617명(1~2학년)이 들어 있어요.
